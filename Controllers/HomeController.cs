@@ -29,16 +29,16 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
-    public IActionResult Login(string Nombre, string Apellido, DateTime Fecha)
+    public IActionResult Login(string Nombre, string Apellido)
     {
         if (string.IsNullOrWhiteSpace(Nombre) ||
-            string.IsNullOrWhiteSpace(Apellido) ||
-            Fecha == null)
+            string.IsNullOrWhiteSpace(Apellido))
         {
             ViewBag.ErrorMessage = "Todos los campos son obligatorios.";
             return View("Index");
         }
-        Usuario Thiago = new Usuario(Nombre, Apellido, Fecha);
+        BD bd = new BD();
+        Usuario Thiago = bd.GetUsuario(Nombre, Apellido);
         int Edad = Thiago.ObtenerEdad();
 
 
