@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace EJDIC.Models;
 public class Usuario
 {
@@ -5,13 +7,20 @@ public class Usuario
     public string Apellido { get; set; }
     public DateTime Fecha { get; set; }
     public int Edad { get; set; }
+    public string Club { get; set; }
 
 
-    public Usuario (string nombre, string apellido, DateTime fecha)
+    public Usuario()
+    {
+
+    }
+
+    public Usuario (string nombre, string apellido, DateTime fecha, string club)
     {
         Nombre = nombre;
         Apellido = apellido;
         Fecha = fecha;
+        Club = club;
     }
 
 
@@ -42,7 +51,10 @@ public class Usuario
         return cumplio;
     }
 
-
+    public string ObtenerClub()
+    {
+        return Club;
+    }
 }
 
 

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using EJDIC.Models;
 
 namespace EJDIC.Controllers;
@@ -29,8 +30,9 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
-    public IActionResult Login(string Nombre, string Apellido)
+    public IActionResult Login(string Nombre, string Apellido, string Club)
     {
+        int Edad = 0;
         if (string.IsNullOrWhiteSpace(Nombre) ||
             string.IsNullOrWhiteSpace(Apellido))
         {
@@ -38,11 +40,11 @@ public class HomeController : Controller
             return View("Index");
         }
         BD bd = new BD();
-        Usuario Thiago = bd.GetUsuario(Nombre, Apellido);
-        int Edad = Thiago.ObtenerEdad();
-
-
-        if (Thiago.Cumplio())
+        Usuario Usuario = bd.GetUsuario(Nombre, Apellido);
+        Edad = Usuario.ObtenerEdad();
+        Club = Usuario.ObtenerClub();
+            
+        if (Usuario.Cumplio())
         {
             ViewBag.Mensaje = "cumpliste";
         }
@@ -55,6 +57,7 @@ public class HomeController : Controller
         ViewBag.Nombre = Nombre;
         ViewBag.Apellido = Apellido;
         ViewBag.Edad = Edad;
+        ViewBag.Club = Club;
 
 
         return View("Resultado");

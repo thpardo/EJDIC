@@ -1,7 +1,10 @@
+using EJDIC.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<BD>();
 
 var app = builder.Build();
 

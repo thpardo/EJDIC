@@ -5,7 +5,7 @@ namespace EJDIC.Models;
 
 public class BD
 {
-    private string _connectionString = @"Server=localhost\SQLEXPRESS;Database=DIC;
+    private string _connectionString = @"Server=localhost;Database=DIC;
     Integrated Security=True;TrustServerCertificate=True;";
     private SqlConnection ObtenerConexion()
     {
@@ -14,12 +14,12 @@ public class BD
 
     public Usuario? GetUsuario(string nombre, string apellido)
     {
-        using (var connection = ObtenerConexion())
+        using (SqlConnection connection = ObtenerConexion())
         {
             string query = @"SELECT * FROM Usuario
                              WHERE Nombre = @nombre AND Apellido = @apellido";
             return connection.QueryFirstOrDefault<Usuario>(
-                query, new { nombre, apellido });
+                query, new { nombre, apellido});
         }
     }
 }
