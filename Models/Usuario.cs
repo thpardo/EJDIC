@@ -8,6 +8,7 @@ public class Usuario
     public DateTime Fecha { get; set; }
     public int Edad { get; set; }
     public string Club { get; set; }
+    public string Pais { get; set; }
 
 
     public Usuario()
@@ -15,12 +16,13 @@ public class Usuario
 
     }
 
-    public Usuario (string nombre, string apellido, DateTime fecha, string club)
+    public Usuario (string nombre, string apellido, DateTime fecha, string club, string pais)
     {
         Nombre = nombre;
         Apellido = apellido;
         Fecha = fecha;
         Club = club;
+        Pais = pais;
     }
 
 
@@ -54,6 +56,11 @@ public class Usuario
     public string ObtenerClub()
     {
         return Club;
+    }
+
+    public string ObtenerPais()
+    {
+        return Pais;
     }
 }
 

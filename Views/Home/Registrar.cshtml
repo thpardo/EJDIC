@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<form asp-controller="Home" asp-action="Register" method="post" id="registrarForm">
+    <div class="form-group">
+        <label for="Nombre">Nombre:</label>
+        <input type="text" class="form-control" id="Nombre" name="Nombre" maxlength="50" required>
+    </div>
+    <div class="form-group">
+        <label for="Apellido">Apellido:</label>
+        <input type="text" class="form-control" id="Apellido" name="Apellido" maxlength="50" required>
+    </div>
+    <div class="form-group">
+        <label for="Fecha">Fecha de Nacimiento:</label>
+        <input type="date" class="form-control" id="Fecha" name="Fecha" maxlength="50" required>
+    </div>
+    <div class="form-group">
+        <label for="Club">Club:</label>
+        <input type="text" class="form-control" id="Club" name="Club" maxlength="50" required>
+    </div>
+    <div class="form-group">
+        <label for="Pais">Pais:</label>
+        <input type="text" class="form-control" id="Pais" name="Pais" maxlength="50" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Registrarse</button>
+</form>

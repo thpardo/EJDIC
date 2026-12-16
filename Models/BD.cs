@@ -22,4 +22,17 @@ public class BD
                 query, new { nombre, apellido});
         }
     }
+
+    public void InsertarUsuario(Usuario Usuario)
+    {
+        using (SqlConnection connection = ObtenerConexion())
+        {
+            string query = @"INSERT INTO Usuario
+                             (Nombre, Apellido, Fecha, Club, Pais) 
+                             VALUES 
+                             (@nombre, @apellido, @fecha, @club, @pais)";
+            
+            connection.Execute(query, Usuario);
+        }
+    }
 }

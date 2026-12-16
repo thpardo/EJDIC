@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EJDIC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+897980fd938a965e2a1b45968d9cb2086e4d82e3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9ec33ff2a6674f9f11102f92bd1d9813c4365f88")]
 [assembly: System.Reflection.AssemblyProductAttribute("EJDIC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EJDIC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

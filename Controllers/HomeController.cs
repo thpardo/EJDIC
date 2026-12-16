@@ -30,7 +30,7 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
-    public IActionResult Login(string Nombre, string Apellido, string Club)
+    public IActionResult Login(string Nombre, string Apellido, string Club, string Pais)
     {
         int Edad = 0;
         if (string.IsNullOrWhiteSpace(Nombre) ||
@@ -43,6 +43,7 @@ public class HomeController : Controller
         Usuario Usuario = bd.GetUsuario(Nombre, Apellido);
         Edad = Usuario.ObtenerEdad();
         Club = Usuario.ObtenerClub();
+        Pais = Usuario.ObtenerPais();
             
         if (Usuario.Cumplio())
         {
@@ -58,8 +59,47 @@ public class HomeController : Controller
         ViewBag.Apellido = Apellido;
         ViewBag.Edad = Edad;
         ViewBag.Club = Club;
+        ViewBag.Pais = Pais;
 
 
         return View("Resultado");
+    }
+
+    public IActionResult IrARegistrar()
+    {
+        return View("Registrar");
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Register(string Nombre, string Apellido, DateTime Fecha, string Club, string Pais)
+    {
+        if (string.IsNullOrWhiteSpace(Nombre)
+            || string.IsNullOrWhiteSpace(Apellido)
+            || Fecha == null
+            || string.IsNullOrWhiteSpace(Club)
+            || string.IsNullOrWhiteSpace(Pais))
+        {
+        ViewBag.ErrorMessage = "Todos los campos son obligatorios.";
+        return View("Registrar");
+        }
+
+        Nombre = Nombre.Trim();
+        Apellido = Apellido.Trim();
+        Club = Club.Trim();
+        Pais = Pais.Trim();
+        BD bd = new BD();
+
+        Usuario Usuario = new Usuario
+        {
+            Nombre = Nombre,
+            Apellido = Apellido,
+            Fecha = Fecha,
+            Club = Club,
+            Pais = Pais,
+        };
+
+        bd.InsertarUsuario(Usuario);
+        return View("Index");
     }
 }
